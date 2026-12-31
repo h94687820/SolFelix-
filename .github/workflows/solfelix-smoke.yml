@@ -1,0 +1,48 @@
+name: SolFelix Smoke Test
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "solfelix/README.md"
+      - ".github/workflows/solfelix-smoke.yml"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-check:
+    name: Harmless Environment Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify smoke-test files exist
+        run: |
+          test -f .gitignore
+          test -f solfelix/README.md
+          test -f .github/workflows/solfelix-smoke.yml
+          echo "All 3 smoke-test files verified."
+
+      - name: Print basic runner environment info
+        run: |
+          echo "runner_os=$RUNNER_OS"
+          echo "runner_arch=$RUNNER_ARCH"
+          echo "kernel=$(uname -sr)"
+          echo "cpu_cores=$(nproc)"
+          free -h
+          df -h .
+          echo "python=$(python3 --version)"
+          echo "git=$(git --version)"
+          echo "cmake=$(command -v cmake >/dev/null && cmake --version | head -n 1 || echo unavailable)"
+
+      - name: Print success marker
+        run: |
+          echo "SOLFELIX_SMOKE_TEST_PASSED"
+          echo "commit_sha=${GITHUB_SHA}"
+          echo "ref=${GITHUB_REF}"

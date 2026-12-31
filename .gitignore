@@ -6,3 +6,14 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# SolFelix (Python caches, virtual environments, large binary artifacts)
+__pycache__/
+*.py[cod]
+.venv/
+*.gguf
+*.pt
+*.pth
+*.safetensors
+solfelix/checkpoints/
+solfelix/data_raw/
